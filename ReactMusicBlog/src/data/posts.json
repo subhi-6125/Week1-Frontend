@@ -1,0 +1,58 @@
+
+[
+  {
+    "id": 1,
+    "title": "The Musical Journey of Anirudh Ravichander",
+    "artist": "Anirudh Ravichander",
+    "song": "Hukum",
+    "album": "Jailer",
+    "image": "/images/artists/anirudh.jpg",
+    "category": "Artist Stories",
+    "description": "Explore the musical journey, creative style and energetic compositions of Anirudh Ravichander.",
+    "date": "December 10, 2026"
+  },
+  {
+    "id": 2,
+    "title": "The Global Sound of A.R. Rahman",
+    "artist": "A.R. Rahman",
+    "song": "Jai Ho",
+    "album": "Slumdog Millionaire",
+    "image": "/images/artists/ar.jpeg",
+    "category": "Artist Stories",
+    "description": "Discover how A.R. Rahman brought unique musical sounds to audiences around the world.",
+    "date": "December 8, 2026"
+  },
+  {
+    "id": 3,
+    "title": "Sai Abhyankkar and the New Wave of Music",
+    "artist": "Sai Abhyankkar",
+    "song": "Katchi Sera",
+    "album": "Katchi Sera - Single",
+    "image": "/images/artists/sai.jpeg",
+    "category": "Music Discoveries",
+    "description": "Explore the fresh sounds and creative musical style of emerging independent artists.",
+    "date": "December 6, 2026"
+  },
+  {
+    "id": 4,
+    "title": "The Musical Journey of G.V. Prakash Kumar",
+    "artist": "G.V. Prakash Kumar",
+    "song": "Aadukalam",
+    "album": "Aadukalam",
+    "image": "/images/artists/gv.jpg",
+    "category": "Music Reviews",
+    "description": "Discover the musical creativity and memorable compositions of G.V. Prakash Kumar.",
+    "date": "December 4, 2026"
+  },
+  {
+    "id": 5,
+    "title": "The Sound and Style of Anirudh",
+    "artist": "Anirudh Ravichander",
+    "song": "Why This Kolaveri Di",
+    "album": "3",
+    "image": "/images/artists/anirudh.jpg",
+    "category": "Music Discoveries",
+    "description": "A look at the distinctive sound and creative identity of Anirudh's music.",
+    "date": "November 30, 2026"
+  }
+]
