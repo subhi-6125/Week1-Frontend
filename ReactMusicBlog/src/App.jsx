@@ -1,14 +1,21 @@
 
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import posts from './data/posts.json'
+import songs from './data/songs.json'
+
 import PostCard from './components/PostCard'
 import SearchBar from './components/SearchBar'
 import CategoryFilter from './components/CategoryFilter'
+import SongCard from './components/SongCard'
+
 import './App.css'
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
+  const [selectedArtist, setSelectedArtist] = useState('All')
+
+  const musicSectionRef = useRef(null)
 
   const filteredPosts = posts.filter((post) => {
     const search = searchTerm.toLowerCase()
@@ -26,25 +33,45 @@ function App() {
     return matchesSearch && matchesCategory
   })
 
+  const handleArtistClick = (artist) => {
+    setSelectedArtist(artist)
+
+    setTimeout(() => {
+      musicSectionRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      })
+    }, 100)
+  }
+
+  const filteredSongs =
+    selectedArtist === 'All'
+      ? songs
+      : songs.filter(
+          (song) =>
+            song.artist.trim().toLowerCase() ===
+            selectedArtist.trim().toLowerCase()
+        )
+
   return (
     <div className="app">
       <header className="navbar">
         <h2 className="logo">
-  <span className="logo-icon">♫</span>
-  BEHIND THE BEAT<span>.</span>
-</h2>
+          <span className="logo-icon">♫</span>
+          BEHIND THE BEAT<span>.</span>
+        </h2>
 
         <nav>
           <a href="#home">Home</a>
           <a href="#artists">Artists</a>
           <a href="#stories">Music Stories</a>
+          <a href="#music">Music</a>
           <a href="#reviews">Reviews</a>
         </nav>
       </header>
 
       <main>
         <section className="hero-section" id="home">
-
           <div className="hero-copy">
             <p className="eyebrow">MUSIC • ARTISTS • STORIES</p>
 
@@ -64,7 +91,6 @@ function App() {
           </div>
 
           <div className="hero-visual">
-
             <div className="vinyl">
               <div className="vinyl-center">BTB</div>
             </div>
@@ -91,7 +117,6 @@ function App() {
 
             <span className="music-note note-one">♪</span>
             <span className="music-note note-two">♫</span>
-
           </div>
         </section>
 
@@ -128,11 +153,68 @@ function App() {
           <div className="posts-grid">
             {filteredPosts.length > 0 ? (
               filteredPosts.map((post) => (
-                <PostCard key={post.id} post={post} />
+                <div
+                  key={post.id}
+                  className="story-clickable"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleArtistClick(post.artist)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleArtistClick(post.artist)
+                    }
+                  }}
+                  title={`View ${post.artist} songs`}
+                >
+                  <PostCard post={post} />
+                </div>
               ))
             ) : (
               <p className="no-results">
                 No music stories found. Try another search.
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section
+          className="music-section"
+          id="music"
+          ref={musicSectionRef}
+        >
+          <div className="section-heading">
+            <div>
+              <p className="section-label">YOUR MUSIC SPACE</p>
+              <h2>
+                {selectedArtist === 'All'
+                  ? 'Songs We Love.'
+                  : `${selectedArtist} Songs.`}
+              </h2>
+            </div>
+
+            <span>
+              {selectedArtist === 'All'
+                ? 'Listen to your favourites'
+                : `Songs by ${selectedArtist}`}
+            </span>
+          </div>
+
+          <button
+            className="all-songs-btn"
+            onClick={() => setSelectedArtist('All')}
+          >
+            All Songs
+          </button>
+
+          <div className="songs-grid">
+            {filteredSongs.length > 0 ? (
+              filteredSongs.map((song) => (
+                <SongCard key={song.id} song={song} />
+              ))
+            ) : (
+              <p className="no-results">
+                No songs found for this artist.
               </p>
             )}
           </div>

@@ -1,0 +1,68 @@
+
+.main-container {
+  max-width: 1100px;
+  min-height: 80vh;
+  margin: 0 auto;
+  padding: 45px 30px;
+  background-color: #F8F3ED;
+}
+
+.main-container h2 {
+  color: #542437;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+.student-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.student-form {
+  margin: 0 auto;
+}
+
+.clear-button {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  .main-container {
+    padding: 25px 15px;
+  }
+
+  .student-list {
+    justify-content: center;
+  }
+}
+
+.search-input {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 35px;
+  padding: 14px 18px;
+  border: 1px solid #D8C5B8;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background-color: #FFFFFF;
+}
+
+.search-input:focus {
+  border-color: #B88A44;
+  box-shadow: 0 0 5px rgba(184, 138, 68, 0.3);
+}
+
+.no-products {
+  color: #542437;
+  text-align: center;
+  font-size: 16px;
+  padding: 20px;
+}

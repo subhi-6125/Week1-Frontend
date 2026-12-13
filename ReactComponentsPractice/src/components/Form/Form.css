@@ -1,0 +1,30 @@
+
+.student-form {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #E8D8C8;
+  box-shadow: 0 4px 12px rgba(84, 36, 55, 0.08);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.student-form h2 {
+  color: #542437;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.student-form input {
+  padding: 12px;
+  border: 1px solid #D8C5B8;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.student-form input:focus {
+  border-color: #B88A44;
+}

@@ -22,7 +22,7 @@ body {
   overflow: hidden;
 }
 
-/* Navigation */
+/* NAVIGATION */
 
 .navbar {
   min-height: 85px;
@@ -67,7 +67,7 @@ body {
   color: #A58B62;
 }
 
-/* Hero Section */
+/* HERO SECTION */
 
 .hero-section {
   min-height: 600px;
@@ -139,7 +139,7 @@ body {
   transform: translateY(-3px);
 }
 
-/* Right Side Artist Collage */
+/* ARTIST COLLAGE */
 
 .hero-visual {
   position: absolute;
@@ -232,7 +232,7 @@ body {
   right: 5%;
 }
 
-/* Intro */
+/* INTRO */
 
 .intro {
   text-align: center;
@@ -253,7 +253,7 @@ body {
   color: #68766E;
 }
 
-/* Stories */
+/* STORIES */
 
 .stories {
   padding: 70px 10% 100px;
@@ -272,7 +272,7 @@ body {
   font-size: 13px;
 }
 
-/* Search */
+/* SEARCH */
 
 .search-container {
   margin-bottom: 25px;
@@ -295,7 +295,7 @@ body {
   box-shadow: 0 0 0 3px rgba(38, 60, 54, 0.08);
 }
 
-/* Category Filter */
+/* CATEGORY FILTER */
 
 .category-filter {
   display: flex;
@@ -321,7 +321,7 @@ body {
   color: #F8F5EF;
 }
 
-/* Post Cards */
+/* POST CARDS */
 
 .posts-grid {
   display: grid;
@@ -345,7 +345,7 @@ body {
   box-shadow: 0 15px 30px rgba(38, 60, 54, 0.15);
 }
 
-/* Artist Images */
+/* ARTIST IMAGES */
 
 .post-image {
   width: 100%;
@@ -366,7 +366,7 @@ body {
   transform: scale(1.05);
 }
 
-/* Post Content */
+/* POST CONTENT */
 
 .post-content {
   display: flex;
@@ -422,7 +422,93 @@ body {
   color: #68766E;
 }
 
-/* Footer */
+/* MUSIC SECTION */
+
+.music-section {
+  padding: 90px 8%;
+  background: #263C36;
+  color: #F8F5EF;
+}
+
+.music-section .section-heading h2 {
+  color: #F8F5EF;
+}
+
+.music-section .section-heading span,
+.music-section .section-label {
+  color: #A9B5A0;
+}
+
+.songs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.song-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  background: #E8DDC8;
+  border: 1px solid #A58B62;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.song-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #A58B62;
+  color: #263C36;
+  border-radius: 12px;
+  font-size: 28px;
+}
+
+.song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-info h3 {
+  color: #263C36;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.song-info p {
+  color: #6D7568;
+  font-size: 14px;
+}
+
+.listen-btn {
+  padding: 10px 16px;
+  background: #263C36;
+  color: #F8F5EF;
+  text-decoration: none;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+.listen-btn:hover {
+  background: #A58B62;
+  color: #263C36;
+}
+
+/* FOOTER */
 
 footer {
   background: #263C36;
@@ -442,7 +528,7 @@ footer p {
   margin-top: 10px;
 }
 
-/* Responsive Design */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
   .posts-grid {
@@ -512,5 +598,22 @@ footer p {
 
   .posts-grid {
     grid-template-columns: 1fr;
+  }
+
+  .songs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .song-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .song-info h3 {
+    font-size: 15px;
+  }
+
+  .listen-btn {
+    padding: 9px 12px;
   }
 }
